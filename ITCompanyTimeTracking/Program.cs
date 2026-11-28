@@ -5,12 +5,13 @@ using ITCompanyTimeTracking.Forms.Employees;
 using ITCompanyTimeTracking.Forms.Positions;
 using ITCompanyTimeTracking.Forms.Projects;
 using ITCompanyTimeTracking.Forms.TimeRecords;
+using ITCompanyTimeTracking.Reports;
 using ITCompanyTimeTracking.Repositories;
 using ITCompanyTimeTracking.Repositories.Implementations;
 using Microsoft.Extensions.Logging;
 using Serilog;
-using Unity;
 using Serilog.Sinks.File;
+using Unity;
 using Unity.Lifetime;
 
 namespace ITCompanyTimeTracking
@@ -73,6 +74,16 @@ namespace ITCompanyTimeTracking
             container.RegisterType<FormProjects>();
             container.RegisterType<FormTimeRecords>();
             container.RegisterType<FormContracts>();
+
+            // Сервисы отчетов
+            container.RegisterType<WordReportService>();
+            container.RegisterType<ExcelReportService>();
+            container.RegisterType<PdfReportService>();
+
+            // Формы отчетов
+            container.RegisterType<FormWordReport>();
+            container.RegisterType<FormExcelReport>();
+            container.RegisterType<FormPdfReport>();
 
             return container;
         }
